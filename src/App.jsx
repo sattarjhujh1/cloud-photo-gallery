@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useCallback } from 'react'
 import { useAuth } from 'react-oidc-context'
 import { uploadPhoto, getPhotos, deletePhoto } from './s3Service'
@@ -95,7 +96,7 @@ function App() {
   async function handleSignOut() {
     await auth.removeUser()
 
-    const logoutUri = 'http://localhost:5173'
+    const logoutUri = 'https://main.doh5fcvronk3o.amplifyapp.com'
 
     window.location.href = `${cognitoDomain}/logout?client_id=${clientId}&logout_uri=${encodeURIComponent(logoutUri)}`
   }
